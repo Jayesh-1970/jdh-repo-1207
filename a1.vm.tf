@@ -33,7 +33,7 @@ resource "azurerm_linux_virtual_machine" "linux_vm" {
   name                = "${local.resource_name_prefix}-linux-vm-${each.key}"
   resource_group_name = azurerm_resource_group.my_rg.name
   location            = azurerm_resource_group.my_rg.location
-  size                = var.vm_instance_size["testing"] #it will look for the value of the key in the map and return the value
+  size                = var.vm_instance_size["development"] #it will look for the value of the key in the map and return the value
   admin_username      = "azureuser"
   network_interface_ids = [
     azurerm_network_interface.web_nic[each.key].id,
